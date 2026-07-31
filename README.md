@@ -2,7 +2,7 @@
 
 ## Part 1 — What did you build?
 
-This project simulates **5 UAVs flying in a V-shape formation** from a start point to a goal point on a 2D grid, navigating around a single circular obstacle using the **A\* (A-star) path planning algorithm**. Two trajectory versions are generated and animated side by side: a minimum-time trajectory (constant high speed) and a minimum-energy trajectory (smooth trapezoidal speed profile).
+This project simulates **5 UAVs flying in a V-shape formation** from a start point to a goal point on a 2D grid, navigating around a single rectangular obstacle using the **A\* (A-star) path planning algorithm**. Two trajectory versions are generated and animated side by side: a minimum-time trajectory (constant high speed) and a minimum-energy trajectory (smooth trapezoidal speed profile).
 
 - **Formation shape**: V-shape (5 drones)
 - **Planning algorithm**: A\*
@@ -40,7 +40,7 @@ No interactive window is required; all outputs are saved automatically to the `r
 
 | File | Role |
 |------|------|
-| `map_setup.py` | Defines the 100×100 grid, places the circular obstacle at (50, 50) with radius 10, sets start (5, 50) and goal (95, 50) |
+| `map_setup.py` | Defines the 100×100 grid, places the 20x20 rectangular obstacle at the bottom left (40,40) with a 3 unit safety margin |
 | `path_planner.py` | Implements A\* with 8-connectivity and Euclidean heuristic; simplifies the raw grid path using Ramer–Douglas–Peucker |
 | `trajectory.py` | Converts waypoints into smooth cubic-spline trajectories; generates min-time (constant speed) and min-energy (trapezoidal) profiles |
 | `formation.py` | Defines V-shape offsets for 5 drones; computes per-drone positions as centroid + fixed offset at every time step |
@@ -66,8 +66,8 @@ No interactive window is required; all outputs are saved automatically to the `r
 
 | Metric | Min-Time | Min-Energy |
 |--------|----------|------------|
-| Total time | ~11 s | ~26 s |
-| Energy proxy (∫v² dt) | Higher | ~55–60% lower |
+| Total time | 12.27 s | 85.70 s |
+| Energy proxy (∫v² dt) | Higher | 70.0% lower |
 | Max speed | 8.0 units/s | 3.0 units/s (cruise) |
 
 The min-time trajectory reaches the goal roughly **2.4× faster**, but consumes significantly more energy due to constant high speed. The min-energy trajectory uses a smooth trapezoidal profile — gentle ramp-up, steady cruise, and gradual deceleration — which drastically reduces the energy proxy while keeping motion smooth and realistic. For long-range missions where battery life matters, the min-energy profile is clearly preferable.

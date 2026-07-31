@@ -2,7 +2,7 @@
 
 ## Part 1 — What did you build?
 
-This project simulates **5 UAVs flying in a V-shape formation** from a start point to a goal point on a 2D grid, navigating around a single rectangular obstacle using the **A\* (A-star) path planning algorithm**. Two trajectory versions are generated and animated side by side: a minimum-time trajectory (constant high speed) and a minimum-energy trajectory (smooth trapezoidal speed profile).
+This project simulates **5 UAVs flying in a V-shape formation** from a start point to a goal point on a 2D grid, navigating around a single circular obstacle using the **A\* (A-star) path planning algorithm**. Two trajectory versions are generated and animated side by side: a minimum-time trajectory (constant high speed) and a minimum-energy trajectory (smooth trapezoidal speed profile).
 
 - **Formation shape**: V-shape (5 drones)
 - **Planning algorithm**: A\*
@@ -13,8 +13,8 @@ This project simulates **5 UAVs flying in a V-shape formation** from a start poi
 ## Part 2 — Setup
 
 ```bash
-git clone https://github.com/ShivanshuJ/Winter-projects-25-26.git
-cd Winter-projects-25-26/Formation-Based UAV Path Planning/End-Eval/ShivanshuJaiswara_240985
+git clone https://github.com/ShivanshuJ/Formation-Based-UAV-Path-planning-in-Simulation.git
+cd Formation-Based-UAV-Path-planning-in-Simulation
 pip install -r requirements.txt
 ```
 
@@ -40,7 +40,7 @@ No interactive window is required; all outputs are saved automatically to the `r
 
 | File | Role |
 |------|------|
-| `map_setup.py` | Defines the 100×100 grid, places the 20x20 rectangular obstacle at the bottom left (40,40) with a 3 unit safety margin |
+| `map_setup.py` | Defines the 100x100 grid, places the circular obstacle at (50, 50) with radius 10 and safety margin 3 with total blocked radius 13 |
 | `path_planner.py` | Implements A\* with 8-connectivity and Euclidean heuristic; simplifies the raw grid path using Ramer–Douglas–Peucker |
 | `trajectory.py` | Converts waypoints into smooth cubic-spline trajectories; generates min-time (constant speed) and min-energy (trapezoidal) profiles |
 | `formation.py` | Defines V-shape offsets for 5 drones; computes per-drone positions as centroid + fixed offset at every time step |
